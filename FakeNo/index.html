@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FakeNo - Analisador de Notícias</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+  <!-- Header -->
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+<div class="logo">
+    <a href="index.html">
+        <img src="image/logo.png" alt="FakeNo - Analisador de Notícias" class="logo-image">
+        <span class="logo-text">FakeNo</span>
+    </a>
+</div>
+          <!-- Controles de Acessibilidade -->
+            <div class="accessibility-controls">
+                <!-- Controle de Tamanho da Fonte -->
+                <div class="font-size-control">
+                    <button class="accessibility-btn" id="font-decrease" title="Diminuir fonte" aria-label="Diminuir tamanho da fonte">
+                        A-
+                    </button>
+                    <button class="accessibility-btn" id="font-reset" title="Tamanho normal" aria-label="Tamanho normal da fonte">
+                        A
+                    </button>
+                    <button class="accessibility-btn" id="font-increase" title="Aumentar fonte" aria-label="Aumentar tamanho da fonte">
+                        A+
+                    </button>
+                </div>
+                
+                <!-- Modo Noturno -->
+                <button class="accessibility-btn" id="dark-mode-toggle" title="Modo noturno" aria-label="Alternar modo noturno">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12 20.5V3.5C16.6944 3.5 20.5 7.30558 20.5 12C20.5 16.6944 16.6944 20.5 12 20.5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                
+                <!-- Alto Contraste -->
+                <button class="accessibility-btn" id="high-contrast-toggle" title="Alto contraste" aria-label="Alternar alto contraste">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM12 20.5V3.5C16.6944 3.5 20.5 7.30558 20.5 12C20.5 16.6944 16.6944 20.5 12 20.5Z" fill="currentColor"/>
+                        <circle cx="12" cy="12" r="4" fill="currentColor"/>
+                    </svg>
+                </button>
+                
+                <!-- Leitura por Voz -->
+                <button class="accessibility-btn" id="speech-toggle" title="Leitura por voz" aria-label="Ativar leitura por voz">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9V15H7L12 20V4L7 9H3ZM16.5 12C16.5 10.23 15.48 8.71 14 7.97V16.02C15.48 15.29 16.5 13.77 16.5 12ZM14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active">Início</a></li>
+                    <li><a href="history.html" class="nav-link" id="history-link">Ver Histórico</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link">Configurações</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="settings.html">Configurações Gerais</a></li>
+                            <li><a href="settings.html#accessibility">Acessibilidade</a></li>
+                            <li><a href="settings.html#notifications">Notificações</a></li>
+                        </ul>
+                    </li>
+                    <li class="profile-dropdown">
+                        <a href="#" class="profile-link">
+                            <div class="avatar" id="user-avatar">U</div>
+                        </a>
+                        <ul class="profile-menu">
+                            <li><a href="profile.html">Perfil</a></li>
+                            <li><a href="support.html">Suporte</a></li>
+                            <li><a href="login.html" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            
+            <button class="hamburger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">Verifique a veracidade de notícias</h1>
+                <p class="hero-subtitle">Cole o link ou faça upload de uma imagem para análise</p>
+                
+                <div class="analysis-form">
+                    <div class="input-group">
+                        <input type="url" id="url-input" placeholder="Cole o link da notícia aqui..." class="url-input">
+                        <button id="analyze-btn" class="btn-primary">Analisar</button>
+                    </div>
+                    
+                    <div class="upload-section">
+                        <div class="upload-area" id="upload-area">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2ZM18 20H6V4H13V9H18V20ZM8 15.01L9.41 16.42L11 14.84V19H13V14.84L14.59 16.43L16 15.01L12.01 11L8 15.01Z" fill="#2EC4B6"/>
+                            </svg>
+                            <p>Arraste e solte uma imagem aqui ou <span class="upload-link">clique para fazer upload</span></p>
+                            <input type="file" id="image-upload" accept="image/*" hidden>
+                        </div>
+                    </div>
+                    
+                    <div class="context-section">
+                        <label for="context-input" class="context-label">Anexar contexto (opcional)</label>
+                        <textarea id="context-input" placeholder="Adicione informações adicionais que possam ajudar na análise..." class="context-input"></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="results-section" id="results-section" style="display: none;">
+            <div class="container">
+                <div class="results-container">
+                    <div class="loading-animation" id="loading-animation">
+                        <div class="spinner"></div>
+                        <p>Analisando a notícia - aguarde 3 segundos.</p>
+                    </div>
+                    
+                    <div class="result-card" id="result-card" style="display: none;">
+                        <div class="result-header">
+                            <h2 class="result-title">Resultado da Análise</h2>
+                            <div class="result-label" id="result-label">
+                                <!-- Label será inserido dinamicamente -->
+                            </div>
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="score-section">
+                                <h3>Probabilidade</h3>
+                                <div class="score-circle">
+                                    <span id="score-value">0%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="explanation-section">
+                                <h3>Explicação</h3>
+                                <p id="explanation-text">Explicação da análise aparecerá aqui.</p>
+                            </div>
+                            
+                            <div class="sources-section">
+                                <h3>Fontes Relacionadas</h3>
+                                <ul id="sources-list">
+                                    <!-- Fontes serão inseridas dinamicamente -->
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="result-actions">
+                            <button id="save-btn" class="btn-secondary">Salvar no Histórico</button>
+                            <button id="share-btn" class="btn-secondary">Compartilhar Resultado</button>
+                            <button id="report-btn" class="btn-secondary">Reportar Erro</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="how-it-works">
+            <div class="container">
+                <h2 class="section-title">Como Funciona</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-icon">1</div>
+                        <h3>Cole o link ou envie uma imagem</h3>
+                        <p>Forneça a notícia que deseja verificar através de um link ou captura de tela.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">2</div>
+                        <h3>Nossa IA analisa o conteúdo</h3>
+                        <p>Utilizamos inteligência artificial para verificar a veracidade da informação.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon">3</div>
+                        <h3>Receba o resultado</h3>
+                        <p>Obtenha uma classificação detalhada com explicações e fontes relacionadas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+    <img src="image/logo.png" alt="FakeNo" class="footer-logo-image">
+    <span>FakeNo</span>
+</div>
+                <div class="footer-links">
+                    <a href="privacy.html">Política de Privacidade</a>
+                    <a href="terms.html">Termos de Uso</a>
+                    <a href="support.html">Suporte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Report Modal -->
+    <div class="modal" id="report-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reportar Erro na Análise</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Se você acredita que houve um erro na análise, por favor, descreva o problema abaixo:</p>
+                <textarea id="report-text" placeholder="Descreva o problema encontrado..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-report">Cancelar</button>
+                <button class="btn-primary" id="submit-report">Enviar Reporte</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/accessibility.js"></script>
+    <script src="js/main.js"></script></script>
+    <script>
+// Teste rápido para verificar se os elementos existem
+console.log('🔍 Verificando elementos HTML...');
+
+// Verifica se os botões existem
+const buttonsToCheck = [
+    'font-decrease',
+    'font-reset', 
+    'font-increase',
+    'dark-mode-toggle',
+    'high-contrast-toggle',
+    'speech-toggle'
+];
+
+buttonsToCheck.forEach(id => {
+    const element = document.getElementById(id);
+    console.log(`${element ? '✅' : '❌'} ${id}:`, element ? 'Encontrado' : 'NÃO ENCONTRADO');
+});
+
+// Teste manual rápido
+function testAccessibility() {
+    console.log('🧪 TESTE MANUAL - Clique nos botões e verifique o console');
+    console.log('📍 Os botões devem estar no canto superior direito do header');
+}
+
+// Executa o teste quando a página carregar
+setTimeout(testAccessibility, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - FakeNo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 0C8.954 0 0 8.954 0 20C0 31.046 8.954 40 20 40C31.046 40 40 31.046 40 20C40 8.954 31.046 0 20 0Z" fill="#2EC4B6"/>
+                            <path d="M26 15H14C12.895 15 12 15.895 12 17V23C12 24.105 12.895 25 14 25H26C27.105 25 28 24.105 28 23V17C28 15.895 27.105 15 26 15ZM18 22H16V20H18V22ZM22 22H20V20H22V22ZM24 22H24.5V20H24V22Z" fill="white"/>
+                        </svg>
+                        <span class="logo-text">FakeNo</span>
+                    </a>
+                </div>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Início</a></li>
+                        <li><a href="history.html" class="nav-link">Ver Histórico</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link active">Configurações</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="settings.html">Configurações Gerais</a></li>
+                                <li><a href="settings.html#accessibility">Acessibilidade</a></li>
+                                <li><a href="settings.html#notifications">Notificações</a></li>
+                            </ul>
+                        </li>
+                        <li class="profile-dropdown">
+                            <a href="#" class="profile-link">
+                                <div class="avatar">U</div>
+                            </a>
+                            <ul class="profile-menu">
+                                <li><a href="profile.html">Perfil</a></li>
+                                <li><a href="support.html">Suporte</a></li>
+                                <li><a href="#" id="logout-btn">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <button class="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="settings-container">
+                <aside class="settings-sidebar">
+                    <nav class="settings-nav">
+                        <a href="#profile" class="nav-item active">Perfil</a>
+                        <a href="#accessibility" class="nav-item">Acessibilidade</a>
+                        <a href="#security" class="nav-item">Segurança</a>
+                        <a href="#notifications" class="nav-item">Notificações</a>
+                        <a href="#privacy" class="nav-item">Privacidade</a>
+                    </nav>
+                </aside>
+                
+                <div class="settings-content">
+                    <!-- Seção Perfil -->
+                    <section id="profile" class="settings-section active">
+                        <h2>Configurações do Perfil</h2>
+                        
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label for="profile-name">Nome</label>
+                                <input type="text" id="profile-name" value="Usuário">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-email">E-mail</label>
+                                <input type="email" id="profile-email" value="usuario@exemplo.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-phone">Telefone</label>
+                                <input type="tel" id="profile-phone" placeholder="+55 (11) 99999-9999">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button class="btn-primary" id="save-profile">Salvar Alterações</button>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Seção Acessibilidade -->
+                    <section id="accessibility" class="settings-section">
+                        <h2>Configurações de Acessibilidade</h2>
+                        
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Modo Noturno</h3>
+                                    <p>Interface com cores escuras para melhor conforto visual</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="dark-mode-toggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Alto Contraste</h3>
+                                    <p>Maior contraste entre elementos para melhor legibilidade</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="high-contrast-toggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Tamanho da Fonte</h3>
+                                    <p>Ajuste o tamanho do texto para melhor leitura</p>
+                                </div>
+                                <div class="font-size-controls">
+                                    <button class="font-size-btn" data-size="14px">A</button>
+                                    <button class="font-size-btn active" data-size="16px">A</button>
+                                    <button class="font-size-btn" data-size="18px">A</button>
+                                </div>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Reduzir Animação</h3>
+                                    <p>Minimiza movimentos e transições na interface</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="reduce-motion-toggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Leitura por Voz</h3>
+                                    <p>Ativar leitura automática dos resultados</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="text-to-speech-toggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Velocidade de Leitura</h3>
+                                    <p>Ajuste a velocidade da leitura por voz</p>
+                                </div>
+                                <select id="speech-rate">
+                                    <option value="0.5">Lenta</option>
+                                    <option value="1" selected>Normal</option>
+                                    <option value="1.5">Rápida</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Seção Segurança -->
+                    <section id="security" class="settings-section">
+                        <h2>Configurações de Segurança</h2>
+                        
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Verificação em Duas Etapas (2FA)</h3>
+                                    <p>Proteja sua conta com um código adicional via SMS</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="twofa-toggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Alterar Senha</h3>
+                                    <p>Atualize sua senha regularmente</p>
+                                </div>
+                                <button class="btn-secondary" id="change-password-btn">Alterar Senha</button>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Sessões Ativas</h3>
+                                    <p>Gerencie dispositivos conectados à sua conta</p>
+                                </div>
+                                <button class="btn-secondary" id="manage-sessions-btn">Gerenciar Sessões</button>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Seção Notificações -->
+                    <section id="notifications" class="settings-section">
+                        <h2>Configurações de Notificação</h2>
+                        
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Notificações por E-mail</h3>
+                                    <p>Receba atualizações e relatórios por e-mail</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="email-notifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Notificações por SMS</h3>
+                                    <p>Alertas importantes via mensagem de texto</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="sms-notifications">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Notificações de Análise</h3>
+                                    <p>Alertas quando uma análise for concluída</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="analysis-notifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Notificações de Segurança</h3>
+                                    <p>Alertas sobre atividades suspeitas na conta</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="security-notifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Seção Privacidade -->
+                    <section id="privacy" class="settings-section">
+                        <h2>Configurações de Privacidade</h2>
+                        
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Compartilhar Dados Anônimos</h3>
+                                    <p>Ajude a melhorar o serviço compartilhando dados anônimos de uso</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="share-data-toggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Exportar Meus Dados</h3>
+                                    <p>Baixe uma cópia de todos os seus dados</p>
+                                </div>
+                                <button class="btn-secondary" id="export-data-btn">Exportar Dados</button>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h3>Excluir Minha Conta</h3>
+                                    <p>Remova permanentemente sua conta e todos os dados</p>
+                                </div>
+                                <button class="btn-danger" id="delete-account-btn">Excluir Conta</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 0C8.954 0 0 8.954 0 20C0 31.046 8.954 40 20 40C31.046 40 40 31.046 40 20C40 8.954 31.046 0 20 0Z" fill="#2EC4B6"/>
+                        <path d="M26 15H14C12.895 15 12 15.895 12 17V23C12 24.105 12.895 25 14 25H26C27.105 25 28 24.105 28 23V17C28 15.895 27.105 15 26 15ZM18 22H16V20H18V22ZM22 22H20V20H22V22ZM24 22H24.5V20H24V22Z" fill="white"/>
+                    </svg>
+                    <span>FakeNo</span>
+                </div>
+                <div class="footer-links">
+                    <a href="privacy.html">Política de Privacidade</a>
+                    <a href="terms.html">Termos de Uso</a>
+                    <a href="support.html">Suporte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="change-password-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Alterar Senha</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="current-password">Senha Atual</label>
+                    <input type="password" id="current-password">
+                </div>
+                <div class="form-group">
+                    <label for="new-password">Nova Senha</label>
+                    <input type="password" id="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="confirm-new-password">Confirmar Nova Senha</label>
+                    <input type="password" id="confirm-new-password">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-password">Cancelar</button>
+                <button class="btn-primary" id="save-password">Salvar Senha</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Configurações do usuário
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar autenticação
+            const user = checkAuthStatus();
+            if (!user) return;
+            
+            // Carregar preferências salvas
+            loadUserPreferences();
+            
+            // Navegação entre seções
+            const navItems = document.querySelectorAll('.settings-nav .nav-item');
+            const sections = document.querySelectorAll('.settings-section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remover classe active de todos os itens
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Adicionar classe active ao item clicado
+                    this.classList.add('active');
+                    
+                    // Mostrar seção correspondente
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+            
+            // Configurações de acessibilidade
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const highContrastToggle = document.getElementById('high-contrast-toggle');
+            const reduceMotionToggle = document.getElementById('reduce-motion-toggle');
+            const textToSpeechToggle = document.getElementById('text-to-speech-toggle');
+            const fontSizeButtons = document.querySelectorAll('.font-size-btn');
+            const speechRateSelect = document.getElementById('speech-rate');
+            
+            // Toggles
+            darkModeToggle.addEventListener('change', function() {
+                savePreference('darkMode', this.checked);
+                applyAccessibilityPreferences();
+            });
+            
+            highContrastToggle.addEventListener('change', function() {
+                savePreference('highContrast', this.checked);
+                applyAccessibilityPreferences();
+            });
+            
+            reduceMotionToggle.addEventListener('change', function() {
+                savePreference('reduceMotion', this.checked);
+                applyAccessibilityPreferences();
+            });
+            
+            textToSpeechToggle.addEventListener('change', function() {
+                savePreference('textToSpeech', this.checked);
+            });
+            
+            // Tamanho da fonte
+            fontSizeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    fontSizeButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const fontSize = this.getAttribute('data-size');
+                    savePreference('fontSize', fontSize);
+                    applyAccessibilityPreferences();
+                });
+            });
+            
+            // Velocidade de leitura
+            speechRateSelect.addEventListener('change', function() {
+                savePreference('speechRate', this.value);
+            });
+            
+            // Segurança
+            const twofaToggle = document.getElementById('twofa-toggle');
+            const changePasswordBtn = document.getElementById('change-password-btn');
+            const changePasswordModal = document.getElementById('change-password-modal');
+            const cancelPassword = document.getElementById('cancel-password');
+            const savePassword = document.getElementById('save-password');
+            
+            twofaToggle.addEventListener('change', function() {
+                savePreference('twofaEnabled', this.checked);
+                showNotification('Configurações de 2FA atualizadas.', 'success');
+            });
+            
+            changePasswordBtn.addEventListener('click', function() {
+                changePasswordModal.classList.add('active');
+            });
+            
+            cancelPassword.addEventListener('click', function() {
+                changePasswordModal.classList.remove('active');
+                resetPasswordForm();
+            });
+            
+            savePassword.addEventListener('click', function() {
+                const currentPassword = document.getElementById('current-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-new-password').value;
+                
+                if (!currentPassword || !newPassword || !confirmPassword) {
+                    showNotification('Por favor, preencha todos os campos.', 'error');
+                    return;
+                }
+                
+                if (newPassword.length < 8) {
+                    showNotification('A nova senha deve ter pelo menos 8 caracteres.', 'error');
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    showNotification('As senhas não coincidem.', 'error');
+                    return;
+                }
+                
+                // Simular alteração de senha
+                showNotification('Senha alterada com sucesso!', 'success');
+                changePasswordModal.classList.remove('active');
+                resetPasswordForm();
+            });
+            
+            // Notificações
+            const emailNotifications = document.getElementById('email-notifications');
+            const smsNotifications = document.getElementById('sms-notifications');
+            const analysisNotifications = document.getElementById('analysis-notifications');
+            const securityNotifications = document.getElementById('security-notifications');
+            
+            emailNotifications.addEventListener('change', function() {
+                savePreference('emailNotifications', this.checked);
+            });
+            
+            smsNotifications.addEventListener('change', function() {
+                savePreference('smsNotifications', this.checked);
+            });
+            
+            analysisNotifications.addEventListener('change', function() {
+                savePreference('analysisNotifications', this.checked);
+            });
+            
+            securityNotifications.addEventListener('change', function() {
+                savePreference('securityNotifications', this.checked);
+            });
+            
+            // Privacidade
+            const shareDataToggle = document.getElementById('share-data-toggle');
+            const exportDataBtn = document.getElementById('export-data-btn');
+            const deleteAccountBtn = document.getElementById('delete-account-btn');
+            
+            shareDataToggle.addEventListener('change', function() {
+                savePreference('shareData', this.checked);
+            });
+            
+            exportDataBtn.addEventListener('click', function() {
+                showNotification('Preparando exportação dos seus dados...', 'info');
+                
+                // Simular exportação
+                setTimeout(() => {
+                    showNotification('Dados exportados com sucesso!', 'success');
+                }, 2000);
+            });
+            
+            deleteAccountBtn.addEventListener('click', function() {
+                if (confirm('Tem certeza que deseja excluir sua conta? Esta ação não pode ser desfeita e todos os seus dados serão permanentemente removidos.')) {
+                    showNotification('Sua conta está sendo excluída...', 'info');
+                    
+                    // Simular exclusão
+                    setTimeout(() => {
+                        logoutUser();
+                        showNotification('Sua conta foi excluída com sucesso.', 'success');
+                    }, 2000);
+                }
+            });
+            
+            // Perfil
+            const saveProfileBtn = document.getElementById('save-profile');
+            saveProfileBtn.addEventListener('click', function() {
+                const name = document.getElementById('profile-name').value;
+                const email = document.getElementById('profile-email').value;
+                const phone = document.getElementById('profile-phone').value;
+                
+                if (!isValidEmail(email)) {
+                    showNotification('Por favor, insira um e-mail válido.', 'error');
+                    return;
+                }
+                
+                // Atualizar dados do usuário
+                const user = JSON.parse(localStorage.getItem('fakeno_user') || sessionStorage.getItem('fakeno_user'));
+                user.name = name;
+                user.email = email;
+                user.phone = phone;
+                
+                if (localStorage.getItem('fakeno_user')) {
+                    localStorage.setItem('fakeno_user', JSON.stringify(user));
+                } else {
+                    sessionStorage.setItem('fakeno_user', JSON.stringify(user));
+                }
+                
+                showNotification('Perfil atualizado com sucesso!', 'success');
+            });
+            
+            // Funções auxiliares
+            function loadUserPreferences() {
+                const preferences = JSON.parse(localStorage.getItem('fakeno_preferences') || '{}');
+                
+                // Acessibilidade
+                darkModeToggle.checked = preferences.darkMode || false;
+                highContrastToggle.checked = preferences.highContrast || false;
+                reduceMotionToggle.checked = preferences.reduceMotion || false;
+                textToSpeechToggle.checked = preferences.textToSpeech || false;
+                
+                // Tamanho da fonte
+                const currentFontSize = preferences.fontSize || '16px';
+                fontSizeButtons.forEach(button => {
+                    if (button.getAttribute('data-size') === currentFontSize) {
+                        button.classList.add('active');
+                    }
+                });
+                
+                // Velocidade de leitura
+                speechRateSelect.value = preferences.speechRate || '1';
+                
+                // Segurança
+                twofaToggle.checked = preferences.twofaEnabled || false;
+                
+                // Notificações
+                emailNotifications.checked = preferences.emailNotifications !== false;
+                smsNotifications.checked = preferences.smsNotifications || false;
+                analysisNotifications.checked = preferences.analysisNotifications !== false;
+                securityNotifications.checked = preferences.securityNotifications !== false;
+                
+                // Privacidade
+                shareDataToggle.checked = preferences.shareData !== false;
+                
+                // Perfil
+                const user = JSON.parse(localStorage.getItem('fakeno_user') || sessionStorage.getItem('fakeno_user') || '{}');
+                document.getElementById('profile-name').value = user.name || 'Usuário';
+                document.getElementById('profile-email').value = user.email || 'usuario@exemplo.com';
+                document.getElementById('profile-phone').value = user.phone || '';
+            }
+            
+            function savePreference(key, value) {
+                const preferences = JSON.parse(localStorage.getItem('fakeno_preferences') || '{}');
+                preferences[key] = value;
+                localStorage.setItem('fakeno_preferences', JSON.stringify(preferences));
+            }
+            
+            function resetPasswordForm() {
+                document.getElementById('current-password').value = '';
+                document.getElementById('new-password').value = '';
+                document.getElementById('confirm-new-password').value = '';
+            }
+        });
+    </script>
+
+    <style>
+        /* Estilos específicos para a página de configurações */
+        .settings-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+            min-height: 600px;
+        }
+        
+        .settings-sidebar {
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 20px 0;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .settings-nav {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .nav-item {
+            padding: 15px 25px;
+            text-decoration: none;
+            color: var(--text-color);
+            border-left: 3px solid transparent;
+            transition: var(--transition);
+        }
+        
+        .nav-item:hover {
+            background-color: var(--gray-light);
+        }
+        
+        .nav-item.active {
+            border-left-color: var(--primary-color);
+            background-color: var(--gray-light);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .settings-content {
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+        
+        .settings-section {
+            display: none;
+        }
+        
+        .settings-section.active {
+            display: block;
+        }
+        
+        .settings-section h2 {
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+        
+        .settings-form {
+            max-width: 500px;
+        }
+        
+        .settings-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--bg-color);
+        }
+        
+        .setting-info h3 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .setting-info p {
+            color: var(--gray-medium);
+            font-size: var(--font-size-small);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray-medium);
+            transition: var(--transition);
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        .font-size-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .font-size-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+        
+        .font-size-btn:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .font-size-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .font-size-btn[data-size="14px"] {
+            font-size: 14px;
+        }
+        
+        .font-size-btn[data-size="16px"] {
+            font-size: 16px;
+        }
+        
+        .font-size-btn[data-size="18px"] {
+            font-size: 18px;
+        }
+        
+        .btn-danger {
+            background-color: var(--error-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        .form-actions {
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .settings-sidebar {
+                position: static;
+            }
+            
+            .settings-nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 0 15px;
+            }
+            
+            .nav-item {
+                white-space: nowrap;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            
+            .nav-item.active {
+                border-left: none;
+                border-bottom-color: var(--primary-color);
+            }
+            
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</body>
+</html>

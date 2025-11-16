@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico - FakeNo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+    <a href="index.html">
+        <img src="image/logo.png" alt="FakeNo - Analisador de Notícias" class="logo-image">
+        <span class="logo-text">FakeNo</span>
+    </a>
+</div>
+        <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Início</a></li>
+                        <li><a href="history.html" class="nav-link active">Ver Histórico</a></li>
+                        <li class="dropdown">
+                            <a href="#" class="nav-link">Configurações</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="settings.html">Configurações Gerais</a></li>
+                                <li><a href="settings.html#accessibility">Acessibilidade</a></li>
+                                <li><a href="settings.html#notifications">Notificações</a></li>
+                            </ul>
+                        </li>
+                        <li class="profile-dropdown">
+                            <a href="#" class="profile-link">
+                                <div class="avatar">U</div>
+                            </a>
+                            <ul class="profile-menu">
+                                <li><a href="profile.html">Perfil</a></li>
+                                <li><a href="support.html">Suporte</a></li>
+                                <li><a href="login.html" id="logout-btn">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <button class="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1>Histórico de Análises</h1>
+                <p>Revise suas verificações anteriores</p>
+            </div>
+            
+            <div class="history-controls">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Buscar no histórico...">
+                    <button id="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M15.5 14H14.71L14.43 13.73C15.41 12.59 16 11.11 16 9.5C16 5.91 13.09 3 9.5 3C5.91 3 3 5.91 3 9.5C3 13.09 5.91 16 9.5 16C11.11 16 12.59 15.41 13.73 14.43L14 14.71V15.5L19 20.49L20.49 19L15.5 14ZM9.5 14C7.01 14 5 11.99 5 9.5C5 7.01 7.01 5 9.5 5C11.99 5 14 7.01 14 9.5C14 11.99 11.99 14 9.5 14Z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="label-filter">
+                        <option value="">Todos os rótulos</option>
+                        <option value="true">Notícia Verdadeira</option>
+                        <option value="doubtful">Duvidosa</option>
+                        <option value="false">Notícia Falsa</option>
+                    </select>
+                    
+                    <select id="date-filter">
+                        <option value="">Qualquer data</option>
+                        <option value="today">Hoje</option>
+                        <option value="week">Esta semana</option>
+                        <option value="month">Este mês</option>
+                    </select>
+                </div>
+                
+                <div class="bulk-actions">
+                    <button id="select-all" class="btn-secondary">Selecionar Todos</button>
+                    <button id="export-selected" class="btn-secondary" disabled>Exportar Selecionados</button>
+                    <button id="delete-selected" class="btn-secondary" disabled>Excluir Selecionados</button>
+                </div>
+            </div>
+            
+            <div class="history-list" id="history-list">
+                <!-- Histórico será carregado dinamicamente -->
+            </div>
+            
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2ZM18 20H6V4H13V9H18V20ZM8 15.01L9.41 16.42L11 14.84V19H13V14.84L14.59 16.43L16 15.01L12.01 11L8 15.01Z" fill="#9e9e9e"/>
+                </svg>
+                <h3>Nenhuma análise no histórico</h3>
+                <p>Suas verificações aparecerão aqui depois que você analisar algumas notícias.</p>
+                <a href="index.html" class="btn-primary">Verificar uma Notícia</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+    <a href="index.html">
+        <img src="image/logo.png" alt="FakeNo - Analisador de Notícias" class="logo-image">
+        <span class="logo-text">FakeNo</span>
+    </a>
+</div>
+                <div class="footer-links">
+                    <a href="privacy.html">Política de Privacidade</a>
+                    <a href="terms.html">Termos de Uso</a>
+                    <a href="support.html">Suporte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Export Modal -->
+    <div class="modal" id="export-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Exportar Análises</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Selecione o formato de exportação:</p>
+                <div class="export-options">
+                    <label class="radio-container">
+                        <input type="radio" name="export-format" value="csv" checked>
+                        <span class="radiomark"></span>
+                        CSV (Excel)
+                    </label>
+                    <label class="radio-container">
+                        <input type="radio" name="export-format" value="pdf">
+                        <span class="radiomark"></span>
+                        PDF
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancel-export">Cancelar</button>
+                <button class="btn-primary" id="confirm-export">Exportar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Histórico de análises
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar autenticação
+            const user = checkAuthStatus();
+            if (!user) return;
+            
+            // Elementos DOM
+            const historyList = document.getElementById('history-list');
+            const emptyState = document.getElementById('empty-state');
+            const searchInput = document.getElementById('search-input');
+            const searchBtn = document.getElementById('search-btn');
+            const labelFilter = document.getElementById('label-filter');
+            const dateFilter = document.getElementById('date-filter');
+            const selectAllBtn = document.getElementById('select-all');
+            const exportSelectedBtn = document.getElementById('export-selected');
+            const deleteSelectedBtn = document.getElementById('delete-selected');
+            const exportModal = document.getElementById('export-modal');
+            const cancelExport = document.getElementById('cancel-export');
+            const confirmExport = document.getElementById('confirm-export');
+            
+            let selectedItems = [];
+            
+            // Carregar histórico
+            loadHistory();
+            
+            // Event Listeners
+            searchBtn.addEventListener('click', filterHistory);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') filterHistory();
+            });
+            
+            labelFilter.addEventListener('change', filterHistory);
+            dateFilter.addEventListener('change', filterHistory);
+            
+            selectAllBtn.addEventListener('click', toggleSelectAll);
+            exportSelectedBtn.addEventListener('click', openExportModal);
+            deleteSelectedBtn.addEventListener('click', deleteSelectedItems);
+            
+            cancelExport.addEventListener('click', closeExportModal);
+            confirmExport.addEventListener('click', exportSelected);
+            
+            // Fechar modal ao clicar fora
+            window.addEventListener('click', function(e) {
+                if (e.target === exportModal) {
+                    closeExportModal();
+                }
+            });
+            
+            function loadHistory() {
+                const history = JSON.parse(localStorage.getItem('fakeno_history') || '[]');
+                
+                if (history.length === 0) {
+                    historyList.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+                
+                emptyState.style.display = 'none';
+                historyList.style.display = 'block';
+                historyList.innerHTML = '';
+                
+                history.forEach((item, index) => {
+                    const historyItem = createHistoryItem(item, index);
+                    historyList.appendChild(historyItem);
+                });
+            }
+            
+            function createHistoryItem(item, index) {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+                div.innerHTML = `
+                    <div class="history-item-select">
+                        <input type="checkbox" class="item-checkbox" data-index="${index}">
+                    </div>
+                    <div class="history-item-content">
+                        <div class="item-header">
+                            <div class="item-label ${item.label}">${getLabelText(item.label)}</div>
+                            <div class="item-date">${formatDate(item.date)}</div>
+                        </div>
+                        <div class="item-score">
+                            <div class="score-circle small">
+                                <span>${item.score}%</span>
+                            </div>
+                        </div>
+                        <div class="item-explanation">
+                            <p>${item.explanation}</p>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-secondary btn-small view-details" data-index="${index}">Ver Detalhes</button>
+                            <button class="btn-secondary btn-small save-local" data-index="${index}">Salvar Localmente</button>
+                        </div>
+                    </div>
+                `;
+                
+                // Event listeners para os botões
+                const viewDetailsBtn = div.querySelector('.view-details');
+                const saveLocalBtn = div.querySelector('.save-local');
+                const checkbox = div.querySelector('.item-checkbox');
+                
+                viewDetailsBtn.addEventListener('click', function() {
+                    viewItemDetails(item);
+                });
+                
+                saveLocalBtn.addEventListener('click', function() {
+                    saveItemLocally(item);
+                });
+                
+                checkbox.addEventListener('change', function() {
+                    toggleItemSelection(index, this.checked);
+                });
+                
+                return div;
+            }
+            
+            function getLabelText(label) {
+                switch(label) {
+                    case 'true': return 'Notícia Verdadeira';
+                    case 'doubtful': return 'Duvidosa';
+                    case 'false': return 'Notícia Falsa';
+                    default: return 'Indeterminado';
+                }
+            }
+            
+            function viewItemDetails(item) {
+                // Em uma implementação real, isso abriria um modal com detalhes completos
+                alert(`Detalhes da análise:\n\nRótulo: ${getLabelText(item.label)}\nScore: ${item.score}%\nData: ${formatDate(item.date)}\n\nExplicação:\n${item.explanation}`);
+            }
+            
+            function saveItemLocally(item) {
+                // Simular salvamento local
+                const blob = new Blob([JSON.stringify(item, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `analise-fakeno-${item.id}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                showNotification('Análise salva localmente com sucesso!', 'success');
+            }
+            
+            function toggleItemSelection(index, checked) {
+                if (checked) {
+                    selectedItems.push(index);
+                } else {
+                    selectedItems = selectedItems.filter(i => i !== index);
+                }
+                
+                updateBulkActions();
+            }
+            
+            function toggleSelectAll() {
+                const checkboxes = document.querySelectorAll('.item-checkbox');
+                const allChecked = selectedItems.length === checkboxes.length;
+                
+                checkboxes.forEach((checkbox, index) => {
+                    checkbox.checked = !allChecked;
+                    toggleItemSelection(index, !allChecked);
+                });
+                
+                selectAllBtn.textContent = allChecked ? 'Selecionar Todos' : 'Deselecionar Todos';
+            }
+            
+            function updateBulkActions() {
+                const hasSelection = selectedItems.length > 0;
+                exportSelectedBtn.disabled = !hasSelection;
+                deleteSelectedBtn.disabled = !hasSelection;
+                
+                if (hasSelection) {
+                    exportSelectedBtn.textContent = `Exportar (${selectedItems.length})`;
+                    deleteSelectedBtn.textContent = `Excluir (${selectedItems.length})`;
+                } else {
+                    exportSelectedBtn.textContent = 'Exportar Selecionados';
+                    deleteSelectedBtn.textContent = 'Excluir Selecionados';
+                }
+            }
+            
+            function filterHistory() {
+                const searchTerm = searchInput.value.toLowerCase();
+                const labelValue = labelFilter.value;
+                const dateValue = dateFilter.value;
+                
+                const historyItems = document.querySelectorAll('.history-item');
+                
+                historyItems.forEach(item => {
+                    const label = item.querySelector('.item-label').className.includes(labelValue) || !labelValue;
+                    const text = item.querySelector('.item-explanation p').textContent.toLowerCase();
+                    const dateText = item.querySelector('.item-date').textContent;
+                    
+                    const matchesSearch = !searchTerm || text.includes(searchTerm);
+                    const matchesLabel = label;
+                    const matchesDate = filterByDate(dateText, dateValue);
+                    
+                    if (matchesSearch && matchesLabel && matchesDate) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+            
+            function filterByDate(dateText, filter) {
+                if (!filter) return true;
+                
+                const itemDate = new Date(dateText.split(' ').join('T'));
+                const now = new Date();
+                
+                switch(filter) {
+                    case 'today':
+                        return itemDate.toDateString() === now.toDateString();
+                    case 'week':
+                        const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+                        return itemDate >= weekAgo;
+                    case 'month':
+                        const monthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+                        return itemDate >= monthAgo;
+                    default:
+                        return true;
+                }
+            }
+            
+            function openExportModal() {
+                exportModal.classList.add('active');
+            }
+            
+            function closeExportModal() {
+                exportModal.classList.remove('active');
+            }
+            
+            function exportSelected() {
+                const format = document.querySelector('input[name="export-format"]:checked').value;
+                const history = JSON.parse(localStorage.getItem('fakeno_history') || '[]');
+                const selectedData = selectedItems.map(index => history[index]);
+                
+                // Simular exportação
+                showNotification(`Exportando ${selectedData.length} análises em formato ${format.toUpperCase()}...`, 'info');
+                
+                setTimeout(() => {
+                    showNotification('Exportação concluída com sucesso!', 'success');
+                    closeExportModal();
+                }, 1500);
+            }
+            
+            function deleteSelectedItems() {
+                if (!confirm(`Tem certeza que deseja excluir ${selectedItems.length} análise(s) do histórico?`)) {
+                    return;
+                }
+                
+                const history = JSON.parse(localStorage.getItem('fakeno_history') || '[]');
+                
+                // Remover itens selecionados (em ordem decrescente para manter índices válidos)
+                selectedItems.sort((a, b) => b - a).forEach(index => {
+                    history.splice(index, 1);
+                });
+                
+                // Salvar histórico atualizado
+                localStorage.setItem('fakeno_history', JSON.stringify(history));
+                
+                // Recarregar histórico
+                loadHistory();
+                
+                // Limpar seleção
+                selectedItems = [];
+                updateBulkActions();
+                
+                showNotification('Análises excluídas do histórico com sucesso!', 'success');
+            }
+        });
+    </script>
+
+    <style>
+        /* Estilos específicos para a página de histórico */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .history-controls {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: start;
+        }
+        
+        .search-box {
+            display: flex;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            outline: none;
+            background: transparent;
+        }
+        
+        .search-box button {
+            padding: 12px 15px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-medium);
+        }
+        
+        .filter-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .filter-controls select {
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            background: var(--bg-color);
+            color: var(--text-color);
+        }
+        
+        .bulk-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .history-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            background: var(--bg-color);
+            transition: var(--transition);
+        }
+        
+        .history-item:hover {
+            box-shadow: var(--shadow);
+        }
+        
+        .history-item-select {
+            padding-top: 5px;
+        }
+        
+        .history-item-content {
+            flex: 1;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .item-label {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: var(--font-size-small);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .item-label.true {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .item-label.doubtful {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .item-label.false {
+            background-color: var(--error-color);
+            color: white;
+        }
+        
+        .item-date {
+            color: var(--gray-medium);
+            font-size: var(--font-size-small);
+        }
+        
+        .item-score {
+            margin-bottom: 15px;
+        }
+        
+        .score-circle.small {
+            width: 60px;
+            height: 60px;
+            font-size: 0.9rem;
+        }
+        
+        .item-explanation p {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-small {
+            padding: 8px 15px;
+            font-size: var(--font-size-small);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-state svg {
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--gray-medium);
+        }
+        
+        .empty-state p {
+            margin-bottom: 20px;
+            color: var(--gray-medium);
+        }
+        
+        .export-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .radio-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+        
+        .radio-container:hover {
+            background-color: var(--gray-light);
+        }
+        
+        .radio-container input {
+            margin-right: 10px;
+        }
+        
+        .radiomark {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            margin-right: 10px;
+            position: relative;
+            transition: var(--transition);
+        }
+        
+        .radio-container input:checked + .radiomark {
+            border-color: var(--primary-color);
+        }
+        
+        .radio-container input:checked + .radiomark::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        @media (max-width: 768px) {
+            .history-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-controls {
+                justify-content: space-between;
+            }
+            
+            .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-actions {
+                flex-direction: column;
+            }
+            
+            .btn-small {
+                width: 100%;
+            }
+        }
+    </style>
+</body>
+</html>

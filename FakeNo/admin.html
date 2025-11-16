@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - FakeNo</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header com controles de acessibilidade destacados -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+    <a href="index.html">
+        <img src="image/logo.png" alt="FakeNo - Analisador de Notícias" class="logo-image">
+        <span class="logo-text">FakeNo</span>
+    </a>
+</div>
+                
+                <!-- Controles de Acessibilidade no Header -->
+                <div class="accessibility-controls">
+                    <button class="accessibility-btn" id="dark-mode-toggle" title="Modo Noturno">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.37 5.51A7.35 7.35 0 0 0 9.1 7.5c0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27A7.014 7.014 0 0 1 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49zM12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    
+                    <div class="font-size-control">
+                        <button class="accessibility-btn" id="decrease-font" title="Diminuir Fonte">A-</button>
+                        <button class="accessibility-btn" id="reset-font" title="Tamanho Normal">A</button>
+                        <button class="accessibility-btn" id="increase-font" title="Aumentar Fonte">A+</button>
+                    </div>
+                    
+                    <button class="accessibility-btn" id="text-to-speech-toggle" title="Ler Conteúdo">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="accessibility-btn" id="high-contrast-toggle" title="Alto Contraste">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10zm1-17.93c3.94.49 7 3.85 7 7.93s-3.05 7.44-7 7.93V4.07z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="admin.html" class="nav-link active">Painel Admin</a></li>
+                        <li><a href="index.html" class="nav-link">Área do Usuário</a></li>
+                        <li class="profile-dropdown">
+                            <a href="#" class="profile-link">
+                                <div class="avatar admin-badge">A</div>
+                            </a>
+                            <ul class="profile-menu">
+                                <li><a href="profile.html">Perfil</a></li>
+                                <li><a href="support.html">Suporte</a></li>
+                                <li><a href="index.html">↶ Voltar ao Usuário</a></li>
+                                <li><a href="login.html" id="logout-btn">Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <button class="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <div class="admin-header">
+                <h1>Painel Administrativo</h1>
+                <p>Gerencie usuários, análises e configurações do sistema</p>
+            </div>
+            
+            <!-- KPIs Dashboard -->
+            <section class="admin-kpis">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon users">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A2.01 2.01 0 0 0 18.06 7h-.12a2 2 0 0 0-1.9 1.37l-.86 2.58c1.08.6 1.82 1.73 1.82 3.05v8h3zm-7.5-10.5c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5S11 9.17 11 10s.67 1.5 1.5 1.5zM5.5 6c1.11 0 2-.89 2-2s-.89-2-2-2-2 .89-2 2 .89 2 2 2zm2 16v-7H9V9c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v6h1.5v7h4zm6.5 0v-4h1v-4c0-.82-.68-1.5-1.5-1.5h-2c-.82 0-1.5.68-1.5 1.5v4h1v4h3z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Usuários Ativos</h3>
+                            <div class="kpi-value" id="active-users">1,247</div>
+                            <div class="kpi-change positive">+12%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon analysis">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Análises Hoje</h3>
+                            <div class="kpi-value" id="today-analysis">324</div>
+                            <div class="kpi-change positive">+8%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon accuracy">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Precisão IA</h3>
+                            <div class="kpi-value" id="ai-accuracy">94.2%</div>
+                            <div class="kpi-change positive">+2.1%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon tickets">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 12c0-1.1.9-2 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-1.99.9-1.99 2v4c1.1 0 1.99.9 1.99 2s-.89 2-2 2v4c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-4c-1.1 0-2-.9-2-2zm-4.42 4.8L12 14.5l-3.58 2.3 1.08-4.12-3.29-2.69 4.24-.25L12 5.8l1.54 3.95 4.24.25-3.29 2.69 1.09 4.11z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Tickets Abertos</h3>
+                            <div class="kpi-value" id="open-tickets">18</div>
+                            <div class="kpi-change negative">+3</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Seções do Admin com Abas -->
+            <div class="admin-sections">
+                <!-- Abas de Navegação -->
+                <nav class="admin-tabs">
+                    <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+                    <button class="tab-btn" data-tab="users">Usuários</button>
+                    <button class="tab-btn" data-tab="analysis">Análises IA</button>
+                    <button class="tab-btn" data-tab="tickets">Tickets</button>
+                    <button class="tab-btn" data-tab="logs">Logs & Erros</button>
+                    <button class="tab-btn" data-tab="system">Sistema</button>
+                </nav>
+                
+                <!-- Conteúdo das Abas -->
+                <div class="tab-content">
+                    <!-- Tab Dashboard -->
+                    <div id="dashboard-tab" class="tab-pane active">
+                        <div class="dashboard-content">
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <h3>Atividade Recente</h3>
+                                    <div class="activity-list">
+                                        <div class="activity-item">
+                                            <div class="activity-icon new-user">👤</div>
+                                            <div class="activity-content">
+                                                <p><strong>Novo usuário registrado</strong></p>
+                                                <span>joaosilva@email.com - há 5 minutos</span>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item">
+                                            <div class="activity-icon analysis">🔍</div>
+                                            <div class="activity-content">
+                                                <p><strong>Análise concluída</strong></p>
+                                                <span>Notícia verificada como Falsa - há 12 minutos</span>
+                                            </div>
+                                        </div>
+                                        <div class="activity-item">
+                                            <div class="activity-icon ticket">🎫</div>
+                                            <div class="activity-content">
+                                                <p><strong>Novo ticket aberto</strong></p>
+                                                <span>Problema com upload - há 25 minutos</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card">
+                                    <h3>Status do Sistema</h3>
+                                    <div class="system-status">
+                                        <div class="status-item online">
+                                            <span class="status-dot"></span>
+                                            Serviço de IA
+                                        </div>
+                                        <div class="status-item online">
+                                            <span class="status-dot"></span>
+                                            Banco de Dados
+                                        </div>
+                                        <div class="status-item online">
+                                            <span class="status-dot"></span>
+                                            API Principal
+                                        </div>
+                                        <div class="status-item warning">
+                                            <span class="status-dot"></span>
+                                            Serviço de Email (Latência)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Usuários -->
+                    <div id="users-tab" class="tab-pane">
+                        <div class="tab-header">
+                            <h2>Gerenciamento de Usuários</h2>
+                            <div class="tab-actions">
+                                <input type="text" id="user-search" placeholder="Buscar usuários...">
+                                <button class="btn-primary" id="export-users">Exportar CSV</button>
+                                <button class="btn-secondary" id="add-user">+ Novo Usuário</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all-users"></th>
+                                        <th>Usuário</th>
+                                        <th>E-mail</th>
+                                        <th>Último Login</th>
+                                        <th>Análises</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="users-table-body">
+                                    <!-- Dados carregados via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="table-pagination">
+                            <button class="btn-secondary" id="prev-users">Anterior</button>
+                            <span class="page-info">Página 1 de 5</span>
+                            <button class="btn-secondary" id="next-users">Próxima</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Análises IA -->
+                    <div id="analysis-tab" class="tab-pane">
+                        <div class="tab-header">
+                            <h2>Desempenho da IA</h2>
+                            <div class="tab-actions">
+                                <select id="time-range">
+                                    <option value="7d">Últimos 7 dias</option>
+                                    <option value="30d" selected>Últimos 30 dias</option>
+                                    <option value="90d">Últimos 90 dias</option>
+                                </select>
+                                <button class="btn-primary" id="export-metrics">Exportar Métricas</button>
+                            </div>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <h3>Taxa de Acerto</h3>
+                                <div class="metric-value">94.2%</div>
+                                <div class="metric-chart">
+                                    <div class="chart-bar" style="width: 94.2%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <h3>Falsos Positivos</h3>
+                                <div class="metric-value">3.1%</div>
+                                <div class="metric-chart">
+                                    <div class="chart-bar negative" style="width: 3.1%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <h3>Falsos Negativos</h3>
+                                <div class="metric-value">2.7%</div>
+                                <div class="metric-chart">
+                                    <div class="chart-bar negative" style="width: 2.7%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="analysis-stats">
+                            <div class="stat-row">
+                                <div class="stat-item">
+                                    <div class="stat-value">15,847</div>
+                                    <div class="stat-label">Total de Análises</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">2.3s</div>
+                                    <div class="stat-label">Tempo Médio</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">99.1%</div>
+                                    <div class="stat-label">Disponibilidade</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Tickets -->
+                    <div id="tickets-tab" class="tab-pane">
+                        <div class="tab-header">
+                            <h2>Gerenciamento de Tickets</h2>
+                            <div class="tab-actions">
+                                <select id="ticket-status">
+                                    <option value="">Todos os status</option>
+                                    <option value="open">Abertos</option>
+                                    <option value="in-progress">Em Andamento</option>
+                                    <option value="resolved">Resolvidos</option>
+                                </select>
+                                <button class="btn-primary" id="assign-tickets">Atribuir Tickets</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Assunto</th>
+                                        <th>Usuário</th>
+                                        <th>Status</th>
+                                        <th>Prioridade</th>
+                                        <th>Data</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tickets-table-body">
+                                    <!-- Dados carregados via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Logs -->
+                    <div id="logs-tab" class="tab-pane">
+                        <div class="tab-header">
+                            <h2>Logs do Sistema</h2>
+                            <div class="tab-actions">
+                                <select id="log-level">
+                                    <option value="">Todos os níveis</option>
+                                    <option value="error">Erro</option>
+                                    <option value="warn">Aviso</option>
+                                    <option value="info">Info</option>
+                                </select>
+                                <input type="text" id="log-search" placeholder="Buscar em logs...">
+                                <button class="btn-primary" id="download-logs">Download Logs</button>
+                                <button class="btn-secondary" id="clear-logs">Limpar Logs</button>
+                            </div>
+                        </div>
+                        
+                        <div class="logs-container">
+                            <div class="log-entry error">
+                                <div class="log-time">2024-01-15 14:23:45</div>
+                                <div class="log-level">ERRO</div>
+                                <div class="log-message">Falha na conexão com serviço de IA - Timeout após 30s</div>
+                                <div class="log-service">IA-Service</div>
+                            </div>
+                            
+                            <div class="log-entry warn">
+                                <div class="log-time">2024-01-15 14:20:12</div>
+                                <div class="log-level">AVISO</div>
+                                <div class="log-message">Alta latência detectada no endpoint de análise (2.8s)</div>
+                                <div class="log-service">API-Gateway</div>
+                            </div>
+                            
+                            <div class="log-entry info">
+                                <div class="log-time">2024-01-15 14:15:33</div>
+                                <div class="log-level">INFO</div>
+                                <div class="log-message">Backup automático concluído com sucesso - 2.4GB</div>
+                                <div class="log-service">Backup-Service</div>
+                            </div>
+                            
+                            <div class="log-entry info">
+                                <div class="log-time">2024-01-15 14:10:21</div>
+                                <div class="log-level">INFO</div>
+                                <div class="log-message">Novo usuário registrado: maria.santos@email.com</div>
+                                <div class="log-service">Auth-Service</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab Sistema -->
+                    <div id="system-tab" class="tab-pane">
+                        <div class="tab-header">
+                            <h2>Configurações do Sistema</h2>
+                        </div>
+                        
+                        <div class="system-settings">
+                            <div class="setting-group">
+                                <h3>Endpoints IA</h3>
+                                <div class="setting-item">
+                                    <label>URL do Serviço de IA</label>
+                                    <input type="text" value="https://api.fakeno.com/v1/analyze" class="setting-input">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Chave da API</label>
+                                    <div class="input-with-button">
+                                        <input type="password" value="sk_live_123456789abcdef" class="setting-input">
+                                        <button class="btn-secondary btn-small toggle-password">Mostrar</button>
+                                    </div>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Timeout (segundos)</label>
+                                    <input type="number" value="30" class="setting-input">
+                                </div>
+                            </div>
+                            
+                            <div class="setting-group">
+                                <h3>Provedor SMS</h3>
+                                <div class="setting-item">
+                                    <label>Provedor</label>
+                                    <select class="setting-input">
+                                        <option>Twilio</option>
+                                        <option>MessageBird</option>
+                                        <option selected>Sinch</option>
+                                    </select>
+                                </div>
+                                <div class="setting-item">
+                                    <label>Número de Origem</label>
+                                    <input type="text" value="+5511999999999" class="setting-input">
+                                </div>
+                            </div>
+                            
+                            <div class="setting-group">
+                                <h3>Limites do Sistema</h3>
+                                <div class="setting-item">
+                                    <label>Máx. análises por usuário/dia</label>
+                                    <input type="number" value="50" class="setting-input">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Timeout da IA (segundos)</label>
+                                    <input type="number" value="30" class="setting-input">
+                                </div>
+                                <div class="setting-item">
+                                    <label>Tamanho máx. de upload (MB)</label>
+                                    <input type="number" value="10" class="setting-input">
+                                </div>
+                            </div>
+                            
+                            <div class="setting-actions">
+                                <button class="btn-primary" id="save-system-settings">Salvar Configurações</button>
+                                <button class="btn-secondary" id="test-connections">Testar Conexões</button>
+                                <button class="btn-danger" id="reset-settings">Restaurar Padrões</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+    <a href="index.html">
+        <img src="image/logo.png" alt="FakeNo - Analisador de Notícias" class="logo-image">
+        <span class="logo-text">FakeNo</span>
+    </a>
+</div>
+                <div class="footer-links">
+                    <a href="privacy.html">Política de Privacidade</a>
+                    <a href="terms.html">Termos de Uso</a>
+                    <a href="support.html">Suporte</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Detalhes do Usuário -->
+    <div class="modal" id="user-details-modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Detalhes do Usuário</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="user-details">
+                    <div class="user-info">
+                        <div class="info-item">
+                            <label>Nome:</label>
+                            <span>João Silva</span>
+                        </div>
+                        <div class="info-item">
+                            <label>E-mail:</label>
+                            <span>joao@email.com</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Telefone:</label>
+                            <span>+55 (11) 99999-9999</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Data de Cadastro:</label>
+                            <span>15/01/2023</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Status:</label>
+                            <span class="status-badge active">Ativo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="user-stats">
+                        <h4>Estatísticas</h4>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value">45</div>
+                                <div class="stat-label">Análises Realizadas</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">89%</div>
+                                <div class="stat-label">Taxa de Uso</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">Tickets Abertos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="close-user-details">Fechar</button>
+                <button class="btn-primary" id="edit-user">Editar Usuário</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
